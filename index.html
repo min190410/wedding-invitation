@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정명재 성보민 모바일 청첩장</title>
+<meta name="claude:search" content="정명재와 성보민의 결혼식 모바일 청첩장. 가로로 긴 종이 청첩장이 접힌 채 화면 가운데 놓여 있고, 스크롤을 내리거나 누르면 세 칸으로 펼쳐져 혼주 성함, 초대 문구, 날짜와 일시와 장소가 보이며, 더 내리면 다시 접힌다. 아래로 신랑신부 소개, 사진, 참석 여부, 계좌, 오시는 길이 이어진다. 흰 종이에 초록을 포인트로 쓴 세로 화면이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 배치: 휴대폰 한 줄, 모두 가운데 정렬. 맨 위는 접힌 종이 청첩장 하나뿐이고 누르면 세 면으로 펼쳐짐. 아래 구간은 흰 종이에 가는 초록 글씨와 넉넉한 여백 */
+  --paper:#ffffff; --table:#f4f6f1; --line:#dde7d9;
+  --ink:#2a342d; --ink-soft:#6f7c72;
+  --green:#3f8a55; --green-deep:#2f6e42; --leaf:#d3e8cb;
+  --serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --lift:0 1px 2px rgba(42,52,45,.12),0 12px 28px rgba(42,52,45,.09);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#e9eee6;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0 auto;max-width:430px;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.85;overflow-x:clip;word-break:keep-all;box-shadow:0 0 60px rgba(42,52,45,.08)}
+section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:74px 24px;text-align:center;background:var(--paper)}
+h2{margin:0 0 34px;font-weight:400;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green)}
+h2::after{content:"";display:block;width:1px;height:26px;margin:14px auto 0;background:var(--line)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+.label{display:inline-block;padding:5px 14px;background:#fff;box-shadow:var(--lift);font-size:15px;line-height:1.5}
+.sample{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--line);border-radius:99px;font-family:var(--serif);font-size:11px;letter-spacing:0;line-height:1.7;color:var(--ink-soft);vertical-align:middle;background:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="hclip" clipPathUnits="objectBoundingBox"><path d="M.5 .96 C.1 .68 0 .46 0 .28 C0 .12 .12 0 .27 0 C.37 0 .45 .05 .5 .15 C.55 .05 .63 0 .73 0 C.88 0 1 .12 1 .28 C1 .46 .9 .68 .5 .96Z"/></clipPath>
+  <symbol id="heart" viewBox="0 0 120 120"><g>
+    <path d="M15 27 L52 12 L71 18 L105 14 L113 48 L107 75 L85 101 L62 119 L39 105 L12 79 L9 52Z" fill="rgba(42,52,45,.13)"/>
+    <path d="M14 22 L33 13 L52 8 L70 13 L88 9 L104 10 L109 28 L112 44 L107 58 L106 70 L96 84 L84 96 L74 106 L62 114 L50 108 L40 100 L25 88 L12 74 L11 60 L8 48 L12 34Z" fill="#fff"/>
+    <path d="M60 96 C32 76 22 60 22 46 C22 34 31 26 42 26 C50 26 56 30 60 38 C64 30 70 26 78 26 C89 26 98 34 98 46 C98 60 88 76 60 96Z" fill="var(--c,#3f8a55)"/></g></symbol>
+</defs></svg>
+
+<!-- 1. 접힌 청첩장: 누르면 펼쳐지고, 스크롤을 내리면 다시 접힘 -->
+<style>
+/* 위에서부터 1칸(짧음), 2칸, 3칸. 접을 때는 3칸이 위로 접혀 뒷면의 Dear 부분이 보이고, 그 위로 짧은 1칸이 내려와 Getting married 면이 보임 */
+.stage{--w:min(340px,calc(100vw - 36px));--h:calc(var(--w)*.66);--h1:calc(var(--h)*.62);--pin:600px;position:relative;height:calc(100vh + var(--pin));height:calc(100svh + var(--pin));}
+.pinned{position:sticky;top:0;height:100vh;height:100svh}
+.scene{--o1:0;--o3:0;--t:1;--lift:0;position:absolute;left:50%;top:calc(50% - var(--h1) - var(--h)/2);width:var(--w);height:calc(var(--h1) + var(--h)*2);margin-left:calc(var(--w)/-2);padding:var(--h1) 0 var(--h);perspective:1600px;perspective-origin:50% 50%;transform:translateY(calc((var(--h) - var(--h1))*-.5*var(--lift)));will-change:transform}
+.shadow{position:absolute;left:3%;right:3%;top:calc(var(--h1) + var(--h)*.5);height:calc(var(--h)*.75);background:radial-gradient(closest-side,rgba(42,52,45,.26),rgba(42,52,45,0));transform:translateY(22px) scale(1.12,1);opacity:var(--t);pointer-events:none}
+.hello{position:absolute;left:0;right:0;top:calc(var(--h1) - 84px);margin:0;text-align:center;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green);opacity:var(--t)}
+.hello::after{content:"";display:block;width:1px;height:26px;margin:14px auto 0;background:var(--line)}
+.float{transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.scene.open .float{animation:none}
+.fold{position:relative;transform-style:preserve-3d;font-size:calc(var(--w)/26);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene.open .fold{cursor:default}
+.panel{transform-style:preserve-3d}
+.p2{position:relative;height:var(--h)}
+.p1,.p3{position:absolute;left:0;right:0;will-change:transform}
+.p1{height:var(--h1);bottom:100%;transform-origin:50% 100%;transform:translateZ(calc(2px*(1 - var(--o1)))) rotateX(calc(-180deg*(1 - var(--o1))))}
+.p3{height:var(--h);top:100%;transform-origin:50% 0;transform:translateZ(calc(1px*(1 - var(--o3)))) rotateX(calc(180deg*(1 - var(--o3))))}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(42,52,45,.18)}
+.back{transform:rotateX(180deg)}
+.green{background:var(--green);color:#fff}
+/* 겉면 위쪽: 짧은 1칸의 뒷면 */
+.cover{text-align:center;box-shadow:0 0 0 .5px rgba(42,52,45,.18),0 3px 6px rgba(42,52,45,.14)}
+.cover .orn{position:absolute;left:8%;right:8%;top:11%}
+.cover .gm{position:absolute;left:0;right:0;top:27%;margin:0;font-family:var(--script);font-size:3.1em;line-height:1.1;color:var(--green)}
+.cover .who{position:absolute;left:0;right:0;top:68%;margin:0;font-size:.95em;letter-spacing:.42em;text-indent:.42em;color:var(--green-deep)}
+.cover .who i{font-style:normal;letter-spacing:0;margin:0 .5em 0 .1em}
+/* 겉면 아래쪽: 3칸의 뒷면에서 보이는 부분 */
+.dearface .dear{position:absolute;left:14%;right:14%;top:74%;display:flex;align-items:baseline;gap:.9em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
+.dearface .dear i{font-family:var(--script);font-style:normal;font-size:1.9em;line-height:1;color:var(--green)}
+.dearface .dear b{font-weight:400;font-size:1.12em;color:var(--ink)}
+/* 안쪽 1칸: 혼주 */
+.fam{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5em;padding:0 1em;text-align:center;font-size:.9em;line-height:1.6}
+.fam b{display:block;margin-top:.15em;font-size:1.45em;font-weight:700;letter-spacing:.12em;text-indent:.12em}
+.fam svg{width:1.9em;height:1.9em}
+/* 안쪽 2칸: 초대 문구 */
+.say{display:grid;place-content:center;gap:.7em;padding:.9em 1.2em;text-align:center}
+.say p{margin:0;font-size:1em;line-height:1.66}
+/* 안쪽 3칸: 날짜, 일시, 장소 */
+.cal{display:flex;flex-direction:column;justify-content:center;gap:1em;padding:1em 1.8em}
+.week{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.3em;text-align:center;font-variant-numeric:tabular-nums}
+.week b{font-weight:700;font-size:.8em}
+.week span{position:relative;font-size:1.12em;line-height:1.7;color:var(--leaf)}
+.week .on{color:#fff;font-weight:700}
+.week .on svg{position:absolute;left:50%;top:50%;width:2.3em;height:2.3em;transform:translate(-50%,-52%) rotate(-8deg)}
+.info{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2em .9em;font-size:.97em;line-height:1.7;text-align:left}
+.info dt{font-weight:700}
+.info dd{margin:0}
+</style>
+<div class="stage" id="stage">
+ <div class="pinned">
+  <div class="scene" id="scene">
+    <div class="shadow"></div>
+    <h2 class="hello">초대합니다</h2>
+    <div class="float">
+      <div class="fold" id="fold" role="button" tabindex="0" aria-label="청첩장 펼치기">
+        <div class="panel p1">
+          <div class="face front green fam">
+            <div>정현섭 · 김정숙 <small>의 장남</small><b>정명재</b></div>
+            <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 5 19 6 13c1-5 8-7 12-1 1 1 2 3 2 4 0-1 1-3 2-4 4-6 11-4 12 1 1 6-3 12-14 20"/></svg>
+            <div>성호석 · 이미숙 <small>의 차녀</small><b>성보민</b></div>
+          </div>
+          <div class="face back cover">
+            <svg class="orn" viewBox="0 0 300 26" fill="none" stroke="#3f8a55" stroke-width=".9" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 14 C40 4 70 22 104 13 C118 9 128 6 138 12"/><path d="M298 14 C260 4 230 22 196 13 C182 9 172 6 162 12"/>
+              <path d="M138 12 C128 2 120 6 124 12 C128 18 142 16 150 12 C158 16 172 18 176 12 C180 6 172 2 162 12"/>
+              <path d="M150 12 C146 18 142 22 138 25 M150 12 C154 18 158 22 162 25"/>
+            </svg>
+            <p class="gm">Getting married</p>
+            <p class="who">정명재<i>&amp;</i>성보민</p>
+          </div>
+        </div>
+        <div class="panel p2">
+          <div class="face say">
+            <p>2019년 4월 10일,<br>벚꽃나무 아래에서 약속했던 미래가</p>
+            <p>2027년 4월 10일,<br>마침내 현실이 됩니다.</p>
+            <p>영원을 약속하는<br>저희의 아홉 번째 봄을<br>함께해 주시면 감사하겠습니다.</p>
+          </div>
+        </div>
+        <div class="panel p3">
+          <div class="face front green cal">
+            <div class="week" aria-label="2027년 4월 둘째 주, 10일 토요일">
+              <b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b>
+              <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+              <span class="on">10<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M20 35C8 26 3 19 4 12c1-6 9-8 14-1 1 1 2 3 2 4 0-1 1-3 2-4 5-7 13-5 14 1 1 7-4 14-17 24"/></svg></span>
+            </div>
+            <dl class="info"><dt>날짜</dt><dd>2027년 4월 10일 토요일</dd><dt>일시</dt><dd>낮 12시 30분</dd><dt>장소</dt><dd>더세인트 41층 파노라마홀</dd></dl>
+          </div>
+          <div class="face back dearface">
+            <div class="dear"><i>Dear.</i><b>소중한 당신께</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- 2. 신랑신부 소개 -->
+<style>
+.couple{overflow:hidden}
+.cstage{position:relative;padding:78px 0 96px}
+.script-bg{position:absolute;inset:0;margin:0;overflow:hidden;white-space:pre-line;word-break:normal;font-size:16px;line-height:2.25;color:var(--ink-soft);opacity:.45;text-align:left;transform:rotate(-2deg)}
+.pair{position:relative;display:flex;gap:10px;justify-content:center}
+.pair figure{position:relative;margin:0;width:43%}
+.shot{aspect-ratio:3/4;padding:6px;background:#fff;box-shadow:var(--lift)}
+.shot div{height:100%;background:linear-gradient(160deg,#eef4ea,#d9e6d3) center/cover;display:grid;place-items:center;font-size:12px;color:var(--ink-soft);letter-spacing:.2em}
+.pair figcaption{position:absolute;left:50%;bottom:-18px;white-space:nowrap}
+.pair figure:first-child figcaption{transform:translateX(-50%) rotate(-3deg)}
+.pair figure:last-child figcaption{transform:translateX(-50%) rotate(2.5deg)}
+.pair figcaption small{font-size:12px;color:var(--ink-soft);margin-right:6px}
+.h{position:absolute;pointer-events:none}
+.note{margin:56px 0 0}
+</style>
+<section class="couple reveal" id="couple">
+  <h2>신랑 · 신부</h2>
+  <div class="cstage">
+    <p class="script-bg" id="coupleText" aria-hidden="true">We have all the time in the world and not a day to waste. Hand in hand, here we go. Nine springs behind us, and every spring from now on is ours. Wherever you walk, I walk. Whatever comes, we stay. Yours today, yours tomorrow, yours for good.</p>
+    <div class="pair">
+      <figure><div class="shot"><div>신랑 사진</div></div><figcaption class="label"><small>신랑</small>정명재</figcaption></figure>
+      <figure><div class="shot"><div>신부 사진</div></div><figcaption class="label"><small>신부</small>성보민</figcaption></figure>
+    </div>
+    <svg class="h" style="left:-14px;top:-6px;width:64px;height:64px;transform:rotate(-16deg);--c:#3f8a55"><use href="#heart"/></svg>
+    <svg class="h" style="right:-6px;top:10px;width:44px;height:44px;transform:rotate(12deg);--c:#9fcf8f"><use href="#heart"/></svg>
+    <svg class="h" style="left:36%;top:2px;width:34px;height:34px;transform:rotate(8deg);--c:#6fae72"><use href="#heart"/></svg>
+    <svg class="h" style="left:-8px;top:46%;width:70px;height:70px;transform:rotate(10deg);--c:#57a065"><use href="#heart"/></svg>
+    <svg class="h" style="left:44%;top:52%;width:42px;height:42px;transform:rotate(-12deg);--c:#9fcf8f"><use href="#heart"/></svg>
+    <svg class="h" style="right:-16px;top:44%;width:58px;height:58px;transform:rotate(-8deg);--c:#3f8a55"><use href="#heart"/></svg>
+    <svg class="h" style="left:16%;bottom:-34px;width:40px;height:40px;transform:rotate(18deg);--c:#9fcf8f"><use href="#heart"/></svg>
+    <svg class="h" style="right:12%;bottom:-46px;width:66px;height:66px;transform:rotate(-14deg);--c:#6fae72"><use href="#heart"/></svg>
+    <svg class="h" style="right:36%;bottom:-70px;width:32px;height:32px;transform:rotate(6deg);--c:#3f8a55"><use href="#heart"/></svg>
+  </div>
+  <p class="note"><span class="sample">사진 자리와 뒤에 흐르는 글은 임시</span></p>
+</section>
+
+<!-- 3. 사진 -->
+<style>
+.gallery{padding-left:0;padding-right:0}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 44px 26px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;padding:7px;border:0;background:#fff;box-shadow:var(--lift);cursor:pointer}
+.rail button div{height:100%;display:grid;place-items:center;background:linear-gradient(150deg,#f1f6ee,#dbe7d6) center/cover;color:var(--ink-soft);font-size:13px;letter-spacing:.2em}
+.gnav{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.gnav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:16px}
+.light{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(255,255,255,.96)}
+.light.on{display:grid}
+.light div{width:min(100%,400px);aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(150deg,#f1f6ee,#dbe7d6) center/cover;box-shadow:var(--lift);color:var(--ink-soft)}
+.light button{position:absolute;right:16px;top:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer}
+</style>
+<section class="gallery reveal" id="gallery">
+  <h2>사진</h2>
+  <div class="rail" id="rail" tabindex="0" aria-label="웨딩 사진, 옆으로 넘겨 보기"></div>
+  <div class="gnav"><button type="button" id="gPrev" aria-label="이전 사진">‹</button><span id="gCount">1 / 6</span><button type="button" id="gNext" aria-label="다음 사진">›</button></div>
+</section>
+<div class="light" id="light" role="dialog" aria-label="사진 크게 보기"><div id="lightImg"></div><button type="button" id="lightX" aria-label="닫기">✕</button></div>
+
+<!-- 4. 참석 여부 -->
+<style>
+.rsvp .lead{margin:0 0 22px;font-size:15px;line-height:1.65;letter-spacing:0}
+form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--lift);text-align:left}
+.f>label,.f>span{display:block;margin-bottom:4px;font-size:12.5px;line-height:1.4;letter-spacing:.06em;color:var(--ink-soft)}
+.f input[type=text]{width:100%;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;color:inherit;background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;display:grid;place-items:center;height:40px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:15px;line-height:1}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--green-deep);outline-offset:3px}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.step output{min-width:48px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+.send{height:46px;margin-top:4px;border:0;border-radius:4px;background:var(--green);color:#fff;font-size:15.5px;letter-spacing:.3em;text-indent:.3em;cursor:pointer}
+.send:disabled{opacity:.6;cursor:default}
+.err{margin:0;font-size:13.5px;line-height:1.4;color:#a14a3a}
+.err:empty{display:none}
+.thanks{display:none;padding:36px 20px;background:#fff;box-shadow:var(--lift);line-height:1.65}
+.thanks b{display:block;margin-bottom:6px;font-weight:700;font-size:20px;letter-spacing:.1em;color:var(--green)}
+.sent form{display:none}.sent .thanks{display:block}
+</style>
+<section class="rsvp reveal" id="rsvp">
+  <h2>참석 여부</h2>
+  <p class="lead">참석해 주시는 한 분 한 분을 더 소중히 모시고자<br>참석 여부를 여쭙니다.<br>미리 참석 여부를 알려주시면 정성껏 준비하겠습니다.</p>
+  <form id="rsvpForm" novalidate>
+    <div class="f"><label for="rName">성함</label><input type="text" id="rName" name="name" autocomplete="name" required></div>
+    <div class="f"><span id="sideL">구분</span><div class="seg" role="radiogroup" aria-labelledby="sideL">
+      <label><input type="radio" name="side" id="sideG" value="신랑측">신랑측</label>
+      <label><input type="radio" name="side" id="sideB" value="신부측">신부측</label></div></div>
+    <div class="f"><span id="attL">참석 여부</span><div class="seg" role="radiogroup" aria-labelledby="attL">
+      <label><input type="radio" name="attend" id="attY" value="참석">참석</label>
+      <label><input type="radio" name="attend" id="attN" value="불참">불참</label></div></div>
+    <div class="f only-yes"><span>동반 인원 (본인 제외)</span><div class="step">
+      <button type="button" id="minus" aria-label="동반 인원 줄이기">−</button><output id="guestOut" for="rGuests">0명</output><button type="button" id="plus" aria-label="동반 인원 늘리기">+</button>
+      <input type="hidden" id="rGuests" name="guests" value="0"></div></div>
+    <div class="f only-yes"><span id="mealL">식사 여부</span><div class="seg" role="radiogroup" aria-labelledby="mealL">
+      <label><input type="radio" name="meal" id="mealY" value="식사함">식사함</label>
+      <label><input type="radio" name="meal" id="mealN" value="식사 안 함">식사 안 함</label></div></div>
+    <p class="err" id="rErr" role="alert"></p>
+    <button class="send" id="rSend" type="submit">보내기</button>
+  </form>
+  <div class="thanks" id="thanks" role="status"><b>감사합니다</b>전해 주신 마음 잘 받았습니다.<br><span class="sample" id="demoNote">시안이라 아직 저장되지 않습니다</span></div>
+</section>
+
+<!-- 5. 마음 전하실 곳 -->
+<style>
+.gift details{margin-top:12px;background:#fff;border:1px solid var(--line);text-align:left}
+.gift summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;cursor:pointer;list-style:none;font-size:16px}
+.gift summary::-webkit-details-marker{display:none}
+.gift summary::after{content:"+";font-size:20px;color:var(--green)}
+.gift details[open] summary::after{content:"−"}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
+.acct div{min-width:0;font-size:15px;line-height:1.6}
+.acct small{display:block;font-size:12.5px;color:var(--ink-soft)}
+.copy{flex:none;min-width:60px;height:44px;padding:0 14px;border:1px solid var(--green);border-radius:99px;background:#fff;color:var(--green-deep);font-size:14px;cursor:pointer}
+.gift .lead{margin:0 0 22px;font-size:15px;color:var(--ink-soft)}
+</style>
+<section class="gift reveal" id="gift">
+  <h2>마음 전하실 곳</h2>
+  <p class="lead">계좌번호는 임시 값입니다 <span class="sample">임시</span></p>
+  <div id="accounts"></div>
+</section>
+
+<!-- 6. 오시는 길 -->
+<style>
+.map{height:190px;background:#fff;box-shadow:var(--lift);overflow:hidden}
+.map svg{width:100%;height:100%}
+.addr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;text-align:left}
+.addr div{font-size:15.5px;line-height:1.6}
+.addr small{display:block;color:var(--ink-soft);font-size:13.5px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.apps a{display:grid;place-items:center;height:48px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;font-size:14.5px}
+.routes{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px;text-align:left}
+.routes h3{margin:0 0 3px;line-height:1.5;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--green)}
+.routes ol,.routes p{margin:0;padding:0;font-size:15px;line-height:1.5}
+.routes ol{list-style:none;display:grid;gap:6px}
+.routes ol b{display:block;font-weight:700;font-size:14.5px}
+</style>
+<section class="way reveal" id="way">
+  <h2>오시는 길</h2>
+  <div class="map" aria-label="지도 자리">
+    <svg viewBox="0 0 380 190" fill="none" aria-hidden="true"><rect width="380" height="190" fill="#f8fbf6"/><path d="M-10 60h400M-10 136h400M90-10v210M250-10v210" stroke="#dde7d9" stroke-width="14"/><path d="M-10 150 Q160 90 390 110" stroke="#cfe3c6" stroke-width="5"/><circle cx="210" cy="92" r="9" fill="#3f8a55"/><circle cx="210" cy="92" r="20" stroke="#3f8a55" stroke-opacity=".35"/><text x="226" y="86" font-family="Gowun Batang,serif" font-size="13" fill="#2a342d">더세인트</text><text x="20" y="178" font-family="Gowun Batang,serif" font-size="11" fill="#6f7c72">지도는 임시 그림입니다</text></svg>
+  </div>
+  <div class="addr"><div>더세인트 41층 파노라마홀<small id="addrText">주소는 입력 전입니다</small></div><button class="copy" type="button" id="addrCopy">복사</button></div>
+  <div class="apps">
+    <a href="https://map.naver.com/p/search/%EB%8D%94%EC%84%B8%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a>
+    <a href="https://map.kakao.com/link/search/%EB%8D%94%EC%84%B8%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">카카오맵</a>
+    <a href="https://www.tmap.co.kr/" target="_blank" rel="noopener">티맵</a>
+  </div>
+  <ul class="routes">
+    <li><h3>기차로 오실 때</h3><ol>
+      <li><b>서울역에서 내리시는 경우</b>1호선을 타고 신도림역에서 하차 (7개 역 이동)</li>
+      <li><b>영등포역에서 내리시는 경우</b>1호선을 타고 신도림역에서 하차 (1개 역 이동)</li></ol></li>
+    <li><h3>지하철</h3><p>신도림역에서 식장까지 가는 길 <span class="sample">입력 전</span></p></li>
+    <li><h3>버스</h3><p>정류장과 노선 <span class="sample">입력 전</span></p></li>
+    <li><h3>주차 · 셔틀</h3><p>주차장 위치와 무료 주차 시간, 셔틀 운행 <span class="sample">입력 전</span></p></li>
+  </ul>
+</section>
+
+<style>
+.end{min-height:0;padding:70px 24px 110px}
+.end p{margin:0;font-size:20px;letter-spacing:.2em;text-indent:.2em;color:var(--green)}
+.end small{display:block;margin-top:12px;font-size:14px;letter-spacing:.3em;text-indent:.3em;color:var(--ink-soft)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translate(-50%,20px);padding:10px 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="end reveal">
+  <p>함께해 주셔서 감사합니다</p>
+  <small>정명재 · 성보민</small>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ───── 내용을 바꾸는 곳: 아래 값만 고치면 화면에 반영됩니다 ───── */
+const CONFIG = {
+  sheetUrl: "",            // 구글 시트 연결 주소(앱스 스크립트 웹 앱 주소)를 넣으면 응답이 저장됩니다
+  address: "",             // 식장 도로명 주소
+  coupleText: "",          // 신랑신부 소개 사진 뒤에 흐르는 글. 여기에 원하는 글을 붙여 넣으면 바뀝니다
+  photos: [],              // 갤러리 사진 주소 목록(최대 10장). 비워 두면 임시 칸 6개가 보입니다
+  accounts: [
+    { group: "신랑측", list: [
+      { role: "신랑", name: "정명재", bank: "○○은행", number: "000-0000-0000-00" },
+      { role: "신랑 아버지", name: "정현섭", bank: "○○은행", number: "000-0000-0000-00" },
+      { role: "신랑 어머니", name: "김정숙", bank: "○○은행", number: "000-0000-0000-00" } ] },
+    { group: "신부측", list: [
+      { role: "신부", name: "성보민", bank: "○○은행", number: "000-0000-0000-00" },
+      { role: "신부 아버지", name: "성호석", bank: "○○은행", number: "000-0000-0000-00" },
+      { role: "신부 어머니", name: "이미숙", bank: "○○은행", number: "000-0000-0000-00" } ] }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),1800); }
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast("복사되었습니다"); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); toast(ok?"복사되었습니다":"복사하지 못했습니다. 길게 눌러 복사해 주세요"); }
+}
+
+/* 청첩장: 스크롤을 내리면 펼쳐지고, 더 내리면 다시 접힘. 누르면 펼쳐진 위치까지 저절로 내려감 */
+(function(){
+  const stage=$("stage"), scene=$("scene"), fold=$("fold"), OPEN=220, HOLD=140, FOLD=240;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  let last=-1, queued=false;
+  function drive(){ if(queued) return; queued=true; requestAnimationFrame(paint); }
+  function paint(){
+    queued=false;
+    const y=Math.max(0,Math.min(OPEN+HOLD+FOLD,scrollY-stage.offsetTop)); if(y===last) return; last=y; let o1,o3;
+    if(y<OPEN+HOLD){ const a=clamp(y/OPEN); o1=clamp(a/.55); o3=clamp((a-.45)/.55); }
+    else{ const b=clamp((y-OPEN-HOLD)/FOLD); o3=1-clamp(b/.55); o1=1-clamp((b-.45)/.55); }
+    scene.style.setProperty("--o1",o1); scene.style.setProperty("--o3",o3);
+    scene.style.setProperty("--t",1-clamp(o1*4)); scene.style.setProperty("--lift",o3);
+    scene.classList.toggle("open",o1>0);
+  }
+  let raf=0;
+  function glide(){
+    const from=scrollY, to=stage.offsetTop+OPEN+20; if(from>=to-4) return;
+    const t0=performance.now(), dur=1500, ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    const root=document.documentElement, prev=root.style.scrollBehavior; root.style.scrollBehavior="auto";
+    cancelAnimationFrame(raf);
+    (function step(now){ const k=clamp((now-t0)/dur); scrollTo(0,from+(to-from)*ease(k)); if(k<1) raf=requestAnimationFrame(step); else root.style.scrollBehavior=prev; })(t0);
+  }
+  for(const ev of ["wheel","touchstart"]) addEventListener(ev,()=>{ cancelAnimationFrame(raf); document.documentElement.style.scrollBehavior=""; },{passive:true});
+  fold.addEventListener("click",glide);
+  fold.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); glide(); } });
+  addEventListener("scroll",drive,{passive:true}); addEventListener("resize",()=>{ last=-1; drive(); }); drive();
+})();
+
+/* 스크롤하면 구간이 부드럽게 나타남 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* 갤러리 */
+(function(){
+  const rail=$("rail"), n=CONFIG.photos.length? Math.min(CONFIG.photos.length,10) : 6;
+  for(let i=0;i<n;i++){
+    const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",`사진 ${i+1} 크게 보기`);
+    const d=document.createElement("div");
+    if(CONFIG.photos[i]) d.style.backgroundImage=`url("${CONFIG.photos[i]}")`; else d.textContent=`사진 자리 ${i+1}`;
+    b.appendChild(d); b.addEventListener("click",()=>{ const L=$("lightImg"); L.style.backgroundImage=d.style.backgroundImage; L.textContent=d.textContent; $("light").classList.add("on"); $("lightX").focus(); });
+    rail.appendChild(b);
+  }
+  const cur=()=>{ const w=rail.firstElementChild.offsetWidth+12; return Math.max(0,Math.min(n-1,Math.round(rail.scrollLeft/w))); };
+  const go=i=>rail.children[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  const upd=()=>$("gCount").textContent=`${cur()+1} / ${n}`;
+  rail.addEventListener("scroll",upd,{passive:true}); upd();
+  $("gPrev").addEventListener("click",()=>go(cur()-1)); $("gNext").addEventListener("click",()=>go(cur()+1));
+  rail.addEventListener("keydown",e=>{ if(e.key==="ArrowLeft") go(cur()-1); if(e.key==="ArrowRight") go(cur()+1); });
+  const close=()=>$("light").classList.remove("on");
+  $("lightX").addEventListener("click",close); $("light").addEventListener("click",e=>{ if(e.target.id==="light") close(); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+})();
+
+/* 참석 여부 */
+(function(){
+  const form=$("rsvpForm"), g=$("rGuests"), out=$("guestOut"), err=$("rErr"), send=$("rSend");
+  const setG=v=>{ g.value=Math.max(0,Math.min(9,v)); out.textContent=g.value+"명"; };
+  $("minus").addEventListener("click",()=>setG(+g.value-1)); $("plus").addEventListener("click",()=>setG(+g.value+1));
+  const sync=()=>{ const no=$("attN").checked; form.querySelectorAll(".only-yes").forEach(el=>el.hidden=no); };
+  form.addEventListener("change",sync);
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const d=new FormData(form), name=(d.get("name")||"").trim(), side=d.get("side"), attend=d.get("attend");
+    if(!name){ err.textContent="성함을 적어 주세요."; $("rName").focus(); return; }
+    if(!side){ err.textContent="신랑측과 신부측 중 하나를 골라 주세요."; return; }
+    if(!attend){ err.textContent="참석 여부를 골라 주세요."; return; }
+    err.textContent="";
+    const row={ name, side, attend, guests: attend==="참석"? d.get("guests") : "", meal: attend==="참석"? (d.get("meal")||"") : "", time:new Date().toISOString() };
+    send.disabled=true; send.textContent="보내는 중";
+    try{
+      if(CONFIG.sheetUrl){ await fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(row)}); $("demoNote").remove(); }
+      $("rsvp").classList.add("sent"); form.reset(); setG(0); sync();
+    }catch(_){ err.textContent="전송하지 못했습니다. 잠시 뒤 다시 눌러 주세요."; send.disabled=false; send.textContent="보내기"; }
+  });
+})();
+
+/* 마음 전하실 곳, 주소 */
+(function(){
+  const wrap=$("accounts");
+  CONFIG.accounts.forEach(gr=>{
+    const det=document.createElement("details"); det.innerHTML=`<summary>${gr.group}</summary>`;
+    gr.list.forEach(a=>{
+      const row=document.createElement("div"); row.className="acct";
+      row.innerHTML=`<div><small>${a.role} ${a.name}</small>${a.bank} ${a.number}</div>`;
+      const b=document.createElement("button"); b.type="button"; b.className="copy"; b.textContent="복사"; b.setAttribute("aria-label",`${a.role} ${a.name} 계좌번호 복사`);
+      b.addEventListener("click",()=>copyText(`${a.bank} ${a.number}`)); row.appendChild(b); det.appendChild(row);
+    });
+    wrap.appendChild(det);
+  });
+  if(CONFIG.coupleText) $("coupleText").textContent=CONFIG.coupleText;
+  if(CONFIG.address) $("addrText").textContent=CONFIG.address;
+  $("addrCopy").addEventListener("click",()=>copyText(CONFIG.address||"더세인트 41층 파노라마홀"));
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
