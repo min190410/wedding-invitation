@@ -12,7 +12,7 @@
   /* 배치: 휴대폰 한 줄, 모두 가운데 정렬. 맨 위는 접힌 종이 청첩장 하나뿐이고 누르면 세 면으로 펼쳐짐. 아래 구간은 흰 종이에 가는 초록 글씨와 넉넉한 여백 */
   --paper:#ffffff; --table:#f4f6f1; --line:#dde7d9;
   --ink:#2a342d; --ink-soft:#6f7c72;
-  --green:#3f8a55; --green-deep:#2f6e42; --leaf:#d3e8cb;
+  --green:#cbe5a8; --green-deep:#5e8f3c; --on-green:#3a5a24;
   --serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif;
   --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
   --lift:0 1px 2px rgba(42,52,45,.12),0 12px 28px rgba(42,52,45,.09);
@@ -22,7 +22,7 @@
 html{background:#e9eee6;scroll-behavior:smooth;overflow-x:clip}
 body{margin:0 auto;max-width:430px;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.85;overflow-x:clip;word-break:keep-all;box-shadow:0 0 60px rgba(42,52,45,.08)}
 section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:74px 24px;text-align:center;background:var(--paper)}
-h2{margin:0 0 34px;font-weight:400;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green)}
+h2{margin:0 0 34px;font-weight:400;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green-deep)}
 h2::after{content:"";display:block;width:1px;height:26px;margin:14px auto 0;background:var(--line)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
   <symbol id="heart" viewBox="0 0 120 120"><g>
     <path d="M15 27 L52 12 L71 18 L105 14 L113 48 L107 75 L85 101 L62 119 L39 105 L12 79 L9 52Z" fill="rgba(42,52,45,.13)"/>
     <path d="M14 22 L33 13 L52 8 L70 13 L88 9 L104 10 L109 28 L112 44 L107 58 L106 70 L96 84 L84 96 L74 106 L62 114 L50 108 L40 100 L25 88 L12 74 L11 60 L8 48 L12 34Z" fill="#fff"/>
-    <path d="M60 96 C32 76 22 60 22 46 C22 34 31 26 42 26 C50 26 56 30 60 38 C64 30 70 26 78 26 C89 26 98 34 98 46 C98 60 88 76 60 96Z" fill="var(--c,#3f8a55)"/></g></symbol>
+    <path d="M60 96 C32 76 22 60 22 46 C22 34 31 26 42 26 C50 26 56 30 60 38 C64 30 70 26 78 26 C89 26 98 34 98 46 C98 60 88 76 60 96Z" fill="var(--c,#a9d27c)"/></g></symbol>
 </defs></svg>
 
 <!-- 1. 접힌 청첩장: 누르면 펼쳐지고, 스크롤을 내리면 다시 접힘 -->
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 .pinned{position:sticky;top:0;height:100vh;height:100svh}
 .scene{--o1:0;--o3:0;--t:1;--lift:0;position:absolute;left:50%;top:calc(50% - var(--h1) - var(--h)/2);width:var(--w);height:calc(var(--h1) + var(--h)*2);margin-left:calc(var(--w)/-2);padding:var(--h1) 0 var(--h);perspective:1600px;perspective-origin:50% 50%;transform:translateY(calc((var(--h) - var(--h1))*-.5*var(--lift)));will-change:transform}
 .shadow{position:absolute;left:3%;right:3%;top:calc(var(--h1) + var(--h)*.5);height:calc(var(--h)*.75);background:radial-gradient(closest-side,rgba(42,52,45,.26),rgba(42,52,45,0));transform:translateY(22px) scale(1.12,1);opacity:var(--t);pointer-events:none}
-.hello{position:absolute;left:0;right:0;top:calc(var(--h1) - 84px);margin:0;text-align:center;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green);opacity:var(--t)}
+.hello{position:absolute;left:0;right:0;top:calc(var(--h1) - 84px);margin:0;text-align:center;font-size:17px;line-height:1.4;letter-spacing:.5em;text-indent:.5em;color:var(--green-deep);opacity:var(--t)}
 .hello::after{content:"";display:block;width:1px;height:26px;margin:14px auto 0;background:var(--line)}
 .float{transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -64,16 +64,16 @@ button{font:inherit;color:inherit}
 .p3{height:var(--h);top:100%;transform-origin:50% 0;transform:translateZ(calc(1px*(1 - var(--o3)))) rotateX(calc(180deg*(1 - var(--o3))))}
 .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(42,52,45,.18)}
 .back{transform:rotateX(180deg)}
-.green{background:var(--green);color:#fff}
+.green{background:var(--green);color:var(--on-green)}
 /* 겉면 위쪽: 짧은 1칸의 뒷면 */
 .cover{text-align:center;box-shadow:0 0 0 .5px rgba(42,52,45,.18),0 3px 6px rgba(42,52,45,.14)}
 .cover .orn{position:absolute;left:8%;right:8%;top:11%}
-.cover .gm{position:absolute;left:0;right:0;top:27%;margin:0;font-family:var(--script);font-size:3.1em;line-height:1.1;color:var(--green)}
+.cover .gm{position:absolute;left:0;right:0;top:27%;margin:0;font-family:var(--script);font-size:3.1em;line-height:1.1;color:var(--green-deep)}
 .cover .who{position:absolute;left:0;right:0;top:68%;margin:0;font-size:.95em;letter-spacing:.42em;text-indent:.42em;color:var(--green-deep)}
 .cover .who i{font-style:normal;letter-spacing:0;margin:0 .5em 0 .1em}
 /* 겉면 아래쪽: 3칸의 뒷면에서 보이는 부분 */
 .dearface .dear{position:absolute;left:14%;right:14%;top:74%;display:flex;align-items:baseline;gap:.9em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
-.dearface .dear i{font-family:var(--script);font-style:normal;font-size:1.9em;line-height:1;color:var(--green)}
+.dearface .dear i{font-family:var(--script);font-style:normal;font-size:1.9em;line-height:1;color:var(--green-deep)}
 .dearface .dear b{font-weight:400;font-size:1.12em;color:var(--ink)}
 /* 안쪽 1칸: 혼주 */
 .fam{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5em;padding:0 1em;text-align:center;font-size:.9em;line-height:1.6}
@@ -86,8 +86,8 @@ button{font:inherit;color:inherit}
 .cal{display:flex;flex-direction:column;justify-content:center;gap:1em;padding:1em 1.8em}
 .week{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.3em;text-align:center;font-variant-numeric:tabular-nums}
 .week b{font-weight:700;font-size:.8em}
-.week span{position:relative;font-size:1.12em;line-height:1.7;color:var(--leaf)}
-.week .on{color:#fff;font-weight:700}
+.week span{position:relative;font-size:1.12em;line-height:1.7;color:rgba(58,90,36,.5)}
+.week .on{color:var(--on-green);font-weight:700}
 .week .on svg{position:absolute;left:50%;top:50%;width:2.3em;height:2.3em;transform:translate(-50%,-52%) rotate(-8deg)}
 .info{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2em .9em;font-size:.97em;line-height:1.7;text-align:left}
 .info dt{font-weight:700}
@@ -103,11 +103,11 @@ button{font:inherit;color:inherit}
         <div class="panel p1">
           <div class="face front green fam">
             <div>정현섭 · 김정숙 <small>의 장남</small><b>정명재</b></div>
-            <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 5 19 6 13c1-5 8-7 12-1 1 1 2 3 2 4 0-1 1-3 2-4 4-6 11-4 12 1 1 6-3 12-14 20"/></svg>
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 5 19 6 13c1-5 8-7 12-1 1 1 2 3 2 4 0-1 1-3 2-4 4-6 11-4 12 1 1 6-3 12-14 20"/></svg>
             <div>성호석 · 이미숙 <small>의 차녀</small><b>성보민</b></div>
           </div>
           <div class="face back cover">
-            <svg class="orn" viewBox="0 0 300 26" fill="none" stroke="#3f8a55" stroke-width=".9" stroke-linecap="round" aria-hidden="true">
+            <svg class="orn" viewBox="0 0 300 26" fill="none" stroke="#6c9a45" stroke-width=".9" stroke-linecap="round" aria-hidden="true">
               <path d="M2 14 C40 4 70 22 104 13 C118 9 128 6 138 12"/><path d="M298 14 C260 4 230 22 196 13 C182 9 172 6 162 12"/>
               <path d="M138 12 C128 2 120 6 124 12 C128 18 142 16 150 12 C158 16 172 18 176 12 C180 6 172 2 162 12"/>
               <path d="M150 12 C146 18 142 22 138 25 M150 12 C154 18 158 22 162 25"/>
@@ -128,7 +128,7 @@ button{font:inherit;color:inherit}
             <div class="week" aria-label="2027년 4월 둘째 주, 10일 토요일">
               <b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b>
               <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
-              <span class="on">10<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M20 35C8 26 3 19 4 12c1-6 9-8 14-1 1 1 2 3 2 4 0-1 1-3 2-4 5-7 13-5 14 1 1 7-4 14-17 24"/></svg></span>
+              <span class="on">10<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M20 35C8 26 3 19 4 12c1-6 9-8 14-1 1 1 2 3 2 4 0-1 1-3 2-4 5-7 13-5 14 1 1 7-4 14-17 24"/></svg></span>
             </div>
             <dl class="info"><dt>날짜</dt><dd>2027년 4월 10일 토요일</dd><dt>일시</dt><dd>낮 12시 30분</dd><dt>장소</dt><dd>더세인트 41층 파노라마홀</dd></dl>
           </div>
@@ -166,15 +166,15 @@ button{font:inherit;color:inherit}
       <figure><div class="shot"><div>신랑 사진</div></div><figcaption class="label"><small>신랑</small>정명재</figcaption></figure>
       <figure><div class="shot"><div>신부 사진</div></div><figcaption class="label"><small>신부</small>성보민</figcaption></figure>
     </div>
-    <svg class="h" style="left:-14px;top:-6px;width:64px;height:64px;transform:rotate(-16deg);--c:#3f8a55"><use href="#heart"/></svg>
-    <svg class="h" style="right:-6px;top:10px;width:44px;height:44px;transform:rotate(12deg);--c:#9fcf8f"><use href="#heart"/></svg>
-    <svg class="h" style="left:36%;top:2px;width:34px;height:34px;transform:rotate(8deg);--c:#6fae72"><use href="#heart"/></svg>
-    <svg class="h" style="left:-8px;top:46%;width:70px;height:70px;transform:rotate(10deg);--c:#57a065"><use href="#heart"/></svg>
-    <svg class="h" style="left:44%;top:52%;width:42px;height:42px;transform:rotate(-12deg);--c:#9fcf8f"><use href="#heart"/></svg>
-    <svg class="h" style="right:-16px;top:44%;width:58px;height:58px;transform:rotate(-8deg);--c:#3f8a55"><use href="#heart"/></svg>
-    <svg class="h" style="left:16%;bottom:-34px;width:40px;height:40px;transform:rotate(18deg);--c:#9fcf8f"><use href="#heart"/></svg>
-    <svg class="h" style="right:12%;bottom:-46px;width:66px;height:66px;transform:rotate(-14deg);--c:#6fae72"><use href="#heart"/></svg>
-    <svg class="h" style="right:36%;bottom:-70px;width:32px;height:32px;transform:rotate(6deg);--c:#3f8a55"><use href="#heart"/></svg>
+    <svg class="h" style="left:-14px;top:-6px;width:64px;height:64px;transform:rotate(-16deg);--c:#a9d27c"><use href="#heart"/></svg>
+    <svg class="h" style="right:-6px;top:10px;width:44px;height:44px;transform:rotate(12deg);--c:#d9ecc0"><use href="#heart"/></svg>
+    <svg class="h" style="left:36%;top:2px;width:34px;height:34px;transform:rotate(8deg);--c:#c3e09c"><use href="#heart"/></svg>
+    <svg class="h" style="left:-8px;top:46%;width:70px;height:70px;transform:rotate(10deg);--c:#8fc063"><use href="#heart"/></svg>
+    <svg class="h" style="left:44%;top:52%;width:42px;height:42px;transform:rotate(-12deg);--c:#d9ecc0"><use href="#heart"/></svg>
+    <svg class="h" style="right:-16px;top:44%;width:58px;height:58px;transform:rotate(-8deg);--c:#a9d27c"><use href="#heart"/></svg>
+    <svg class="h" style="left:16%;bottom:-34px;width:40px;height:40px;transform:rotate(18deg);--c:#d9ecc0"><use href="#heart"/></svg>
+    <svg class="h" style="right:12%;bottom:-46px;width:66px;height:66px;transform:rotate(-14deg);--c:#c3e09c"><use href="#heart"/></svg>
+    <svg class="h" style="right:36%;bottom:-70px;width:32px;height:32px;transform:rotate(6deg);--c:#a9d27c"><use href="#heart"/></svg>
   </div>
   <p class="note"><span class="sample">사진 자리와 뒤에 흐르는 글은 임시</span></p>
 </section>
@@ -209,17 +209,17 @@ form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--li
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg label{position:relative;display:grid;place-items:center;height:40px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:15px;line-height:1}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg label:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.seg label:has(input:checked){background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:700}
 .seg label:has(input:focus-visible){outline:2px solid var(--green-deep);outline-offset:3px}
 .step{display:flex;align-items:center;gap:12px}
 .step button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:18px;line-height:1}
 .step output{min-width:48px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
-.send{height:46px;margin-top:4px;border:0;border-radius:4px;background:var(--green);color:#fff;font-size:15.5px;letter-spacing:.3em;text-indent:.3em;cursor:pointer}
+.send{height:46px;margin-top:4px;border:0;border-radius:4px;background:var(--green);color:var(--on-green);font-weight:700;font-size:15.5px;letter-spacing:.3em;text-indent:.3em;cursor:pointer}
 .send:disabled{opacity:.6;cursor:default}
 .err{margin:0;font-size:13.5px;line-height:1.4;color:#a14a3a}
 .err:empty{display:none}
 .thanks{display:none;padding:36px 20px;background:#fff;box-shadow:var(--lift);line-height:1.65}
-.thanks b{display:block;margin-bottom:6px;font-weight:700;font-size:20px;letter-spacing:.1em;color:var(--green)}
+.thanks b{display:block;margin-bottom:6px;font-weight:700;font-size:20px;letter-spacing:.1em;color:var(--green-deep)}
 .sent form{display:none}.sent .thanks{display:block}
 </style>
 <section class="rsvp reveal" id="rsvp">
@@ -250,12 +250,12 @@ form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--li
 .gift details{margin-top:12px;background:#fff;border:1px solid var(--line);text-align:left}
 .gift summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;cursor:pointer;list-style:none;font-size:16px}
 .gift summary::-webkit-details-marker{display:none}
-.gift summary::after{content:"+";font-size:20px;color:var(--green)}
+.gift summary::after{content:"+";font-size:20px;color:var(--green-deep)}
 .gift details[open] summary::after{content:"−"}
 .acct{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
 .acct div{min-width:0;font-size:15px;line-height:1.6}
 .acct small{display:block;font-size:12.5px;color:var(--ink-soft)}
-.copy{flex:none;min-width:60px;height:44px;padding:0 14px;border:1px solid var(--green);border-radius:99px;background:#fff;color:var(--green-deep);font-size:14px;cursor:pointer}
+.copy{flex:none;min-width:60px;height:44px;padding:0 14px;border:1px solid var(--green-deep);border-radius:99px;background:#fff;color:var(--green-deep);font-size:14px;cursor:pointer}
 .gift .lead{margin:0 0 22px;font-size:15px;color:var(--ink-soft)}
 </style>
 <section class="gift reveal" id="gift">
@@ -274,7 +274,7 @@ form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--li
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .apps a{display:grid;place-items:center;height:48px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;font-size:14.5px}
 .routes{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px;text-align:left}
-.routes h3{margin:0 0 3px;line-height:1.5;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--green)}
+.routes h3{margin:0 0 3px;line-height:1.5;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--green-deep)}
 .routes ol,.routes p{margin:0;padding:0;font-size:15px;line-height:1.5}
 .routes ol{list-style:none;display:grid;gap:6px}
 .routes ol b{display:block;font-weight:700;font-size:14.5px}
@@ -282,7 +282,7 @@ form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--li
 <section class="way reveal" id="way">
   <h2>오시는 길</h2>
   <div class="map" aria-label="지도 자리">
-    <svg viewBox="0 0 380 190" fill="none" aria-hidden="true"><rect width="380" height="190" fill="#f8fbf6"/><path d="M-10 60h400M-10 136h400M90-10v210M250-10v210" stroke="#dde7d9" stroke-width="14"/><path d="M-10 150 Q160 90 390 110" stroke="#cfe3c6" stroke-width="5"/><circle cx="210" cy="92" r="9" fill="#3f8a55"/><circle cx="210" cy="92" r="20" stroke="#3f8a55" stroke-opacity=".35"/><text x="226" y="86" font-family="Gowun Batang,serif" font-size="13" fill="#2a342d">더세인트</text><text x="20" y="178" font-family="Gowun Batang,serif" font-size="11" fill="#6f7c72">지도는 임시 그림입니다</text></svg>
+    <svg viewBox="0 0 380 190" fill="none" aria-hidden="true"><rect width="380" height="190" fill="#f8fbf6"/><path d="M-10 60h400M-10 136h400M90-10v210M250-10v210" stroke="#dde7d9" stroke-width="14"/><path d="M-10 150 Q160 90 390 110" stroke="#cfe3c6" stroke-width="5"/><circle cx="210" cy="92" r="9" fill="#6c9a45"/><circle cx="210" cy="92" r="20" stroke="#6c9a45" stroke-opacity=".35"/><text x="226" y="86" font-family="Gowun Batang,serif" font-size="13" fill="#2a342d">더세인트</text><text x="20" y="178" font-family="Gowun Batang,serif" font-size="11" fill="#6f7c72">지도는 임시 그림입니다</text></svg>
   </div>
   <div class="addr"><div>더세인트 41층 파노라마홀<small id="addrText">주소는 입력 전입니다</small></div><button class="copy" type="button" id="addrCopy">복사</button></div>
   <div class="apps">
@@ -302,7 +302,7 @@ form{display:grid;gap:12px;padding:20px 18px;background:#fff;box-shadow:var(--li
 
 <style>
 .end{min-height:0;padding:70px 24px 110px}
-.end p{margin:0;font-size:20px;letter-spacing:.2em;text-indent:.2em;color:var(--green)}
+.end p{margin:0;font-size:20px;letter-spacing:.2em;text-indent:.2em;color:var(--green-deep)}
 .end small{display:block;margin-top:12px;font-size:14px;letter-spacing:.3em;text-indent:.3em;color:var(--ink-soft)}
 .toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translate(-50%,20px);padding:10px 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
